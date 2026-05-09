@@ -1,0 +1,103 @@
+PS C:\Users\Lenovo\Desktop\schedular_project> python c:\Users\Lenovo\Desktop\schedular_project\schedular.py --input processes.txt --algo ALL --quantum 2
+Skipping invalid line (headers should start with #): pid arrival_time burst_time priority
+Skipping invalid line (headers should start with #): Note: Lower priority value = Higher Priority
+
+--- Running All Algorithms ---
+
+Simulating FCFS...
+[FCFS Logs]
+t=0: P1 starts running
+t=8: P1 finishes
+t=8: P2 starts running
+t=12: P2 finishes
+t=12: P3 starts running
+t=21: P3 finishes
+t=21: P4 starts running
+t=26: P4 finishes
+------------------------------
+Simulating SJF...
+[SJF Logs]
+t=0: P1 starts running
+t=8: P1 finishes
+t=8: P2 starts running
+t=12: P2 finishes
+t=12: P4 starts running
+t=17: P4 finishes
+t=17: P3 starts running
+t=26: P3 finishes
+------------------------------
+Simulating SRTF...
+[SRTF Logs]
+t=0: P1 starts running
+t=1: P1 preempted by P2
+t=1: P2 starts running
+t=5: P2 finishes
+t=5: P4 starts running
+t=10: P4 finishes
+t=10: P1 starts running (resume)
+t=17: P1 finishes
+t=17: P3 starts running
+t=26: P3 finishes
+------------------------------
+Simulating RR...
+[RR Logs]
+t=0: P1 arrives
+t=0: P1 starts running
+t=1: P2 arrives
+t=2: P3 arrives
+t=2: P2 starts running
+t=3: P4 arrives
+t=4: P3 starts running
+t=6: P1 starts running (resume)
+t=8: P4 starts running
+t=10: P2 starts running (resume)
+t=12: P2 finishes
+t=12: P3 starts running (resume)
+t=14: P1 starts running (resume)
+t=16: P4 starts running (resume)
+t=18: P3 starts running (resume)
+t=20: P1 starts running (resume)
+t=22: P1 finishes
+t=22: P4 starts running (resume)
+t=23: P4 finishes
+t=23: P3 starts running (resume)
+t=26: P3 finishes
+------------------------------
+Simulating PRIO_NP...
+[PRIO_NP Logs]
+t=0: P1 starts running
+t=8: P1 finishes
+t=8: P2 starts running
+t=12: P2 finishes
+t=12: P4 starts running
+t=17: P4 finishes
+t=17: P3 starts running
+t=26: P3 finishes
+------------------------------
+Simulating PRIO_P...
+[PRIO_P Logs]
+t=0: P1 starts running
+t=1: P1 preempted by P2
+t=1: P2 starts running
+t=5: P2 finishes
+t=5: P1 starts running (resume)
+t=12: P1 finishes
+t=12: P4 starts running
+t=17: P4 finishes
+t=17: P3 starts running
+t=26: P3 finishes
+------------------------------
+
+============================================================
+Algorithm       Avg Turn   Avg Wait   Switches
+============================================================
+FCFS            15.25      8.75       3
+SJF             14.25      7.75       3
+SRTF            13.00      6.50       4
+RR              19.25      12.75      12
+PRIO_NP         14.25      7.75       3
+PRIO_P          13.50      7.00       4
+============================================================
+
+Graphs generated in 'graphs/' folder.
+PS C:\Users\Lenovo\Desktop\schedular_project>
